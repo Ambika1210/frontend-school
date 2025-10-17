@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard';
 import LoginPage from './pages/loginPage';
 import StudentPage from './pages/StudentPage';
 import TeacherPage from './pages/teacher/TeacherPage.jsx';
+import SidebarLayout from './layouts/SidebarLayout';
 
 
 const PrivateRoute = ({ children }) => {
@@ -15,9 +16,11 @@ const App = () => (
   <Router>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
-      <Route path="/manage-student" element={<PrivateRoute><StudentPage /></PrivateRoute>} />
-      <Route path="/manage-teacher" element={<PrivateRoute><TeacherPage /></PrivateRoute>} />
+      <Route element={<PrivateRoute><SidebarLayout /></PrivateRoute>}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/manage-student" element={<StudentPage />} />
+        <Route path="/manage-teacher" element={<TeacherPage />} />
+      </Route>
       <Route path="/" element={<Navigate to="/login" replace />} />
     </Routes>
   </Router>

@@ -10,3 +10,4 @@ export const dummyUser = {
   role: UserRoles.ADMIN,
   joined: '2022-08-21',
 };
+
